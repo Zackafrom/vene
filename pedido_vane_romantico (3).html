@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido para Vane 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #0b0c28, #000);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  h1 {
+    margin-top: 15%;
+    font-size: 2em;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+  }
+
+  p {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 1.2em;
+    line-height: 1.6em;
+    opacity: 0;
+    animation: fadeIn 3s 2s forwards;
+  }
+
+  button {
+    background: #ff4081;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 3s 4s forwards;
+    transition: transform 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: #ff5fa1;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 6s infinite ease-in;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 10px;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.5) rotate(45deg); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2) rotate(45deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<h1>💫 Vane, eu preciso te dizer uma coisa...</h1>
+<p>Desde que você entrou na minha vida, tudo ficou mais leve, mais bonito, mais cheio de sentido.<br>
+Cada risada sua é um raio de sol no meu dia, e cada momento com você parece um pedacinho de sonho.<br>
+Então, sem rodeios — <strong>quer namorar comigo?</strong> 💖</p>
+
+<button onclick="alert('Não tem como recusar 💞 Agora somos oficiais!')">Namora comigo?</button>
+
+<script>
+  // estrelas
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 2) + 's';
+    stars.appendChild(s);
+  }
+
+  // corações flutuando
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 400);
+</script>
+</body>
+</html>
